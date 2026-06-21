@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/orders_page.dart';
+import 'shell/home_shell.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -15,7 +15,7 @@ class AtlasErpApp extends StatelessWidget {
       title: 'Atlas ERP',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const OrdersPage(),
+      home: const HomeShell(),
     );
   }
 }

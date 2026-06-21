@@ -6,29 +6,27 @@ import '../theme/status_styles.dart';
 import 'common.dart';
 import 'order_detail_content.dart';
 
-class MobileOrdersView extends StatefulWidget {
+class OrdersMobileContent extends StatefulWidget {
   final List<Map<String, dynamic>> orders;
   final OmDataGridController controller;
-  final VoidCallback onAddOrder;
   final void Function(Map<String, dynamic>) onMarkDelivered;
   final void Function(Map<String, dynamic>) onDuplicateOrder;
   final void Function(Map<String, dynamic>) onCancelOrder;
 
-  const MobileOrdersView({
+  const OrdersMobileContent({
     super.key,
     required this.orders,
     required this.controller,
-    required this.onAddOrder,
     required this.onMarkDelivered,
     required this.onDuplicateOrder,
     required this.onCancelOrder,
   });
 
   @override
-  State<MobileOrdersView> createState() => _MobileOrdersViewState();
+  State<OrdersMobileContent> createState() => _OrdersMobileContentState();
 }
 
-class _MobileOrdersViewState extends State<MobileOrdersView> {
+class _OrdersMobileContentState extends State<OrdersMobileContent> {
   void _openSheet(Map<String, dynamic> order) {
     showModalBottomSheet(
       context: context,
@@ -82,49 +80,28 @@ class _MobileOrdersViewState extends State<MobileOrdersView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        backgroundColor: AppColors.surface,
-        surfaceTintColor: AppColors.surface,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        foregroundColor: AppColors.ink,
-        titleSpacing: 16,
-        title: const Text('Orders', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: AppColors.border),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: AppSearchField(
+            hint: 'Search orders…',
+            onChanged: widget.controller.updateGlobalSearchText,
+          ),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.ink,
-        onPressed: widget.onAddOrder,
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: AppSearchField(
-              hint: 'Search orders…',
-              onChanged: widget.controller.updateGlobalSearchText,
+        Expanded(
+          child: OmMobileDataGrid(
+            controller: widget.controller,
+            viewType: OmMobileViewType.list,
+            scrollMode: OmMobileScrollMode.pagination,
+            contentPadding: const EdgeInsets.fromLTRB(12, 4, 12, 90),
+            cardBuilder: (row, cols, searchTerm) => _OrderCard(
+              order: row as Map<String, dynamic>,
+              onTap: () => _openSheet(row),
             ),
           ),
-          Expanded(
-            child: OmMobileDataGrid(
-              controller: widget.controller,
-              viewType: OmMobileViewType.list,
-              scrollMode: OmMobileScrollMode.pagination,
-              contentPadding: const EdgeInsets.fromLTRB(12, 4, 12, 90),
-              cardBuilder: (row, cols, searchTerm) => _OrderCard(
-                order: row as Map<String, dynamic>,
-                onTap: () => _openSheet(row),
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

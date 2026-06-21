@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:om_data_grid/om_data_grid.dart';
 import '../theme/app_colors.dart';
-import 'app_sidebar.dart';
 import 'app_topbar.dart';
 import 'order_detail_content.dart';
 import 'stats_row.dart';
 
-class DesktopOrdersView extends StatelessWidget {
+class DesktopOrdersContent extends StatelessWidget {
   final List<Map<String, dynamic>> orders;
   final OmDataGridController controller;
   final Map<String, dynamic>? selectedOrder;
@@ -17,7 +16,7 @@ class DesktopOrdersView extends StatelessWidget {
   final void Function(Map<String, dynamic>) onDuplicateOrder;
   final void Function(Map<String, dynamic>) onCancelOrder;
 
-  const DesktopOrdersView({
+  const DesktopOrdersContent({
     super.key,
     required this.orders,
     required this.controller,
@@ -34,33 +33,27 @@ class DesktopOrdersView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Row(
+        Column(
           children: [
-            const AppSidebar(),
+            AppTopBar(controller: controller, onAddOrder: onAddOrder),
+            StatsRow(orders: orders),
             Expanded(
-              child: Column(
-                children: [
-                  AppTopBar(controller: controller, onAddOrder: onAddOrder),
-                  StatsRow(orders: orders),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.surface,
-                          border: Border.all(color: AppColors.border),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: OmDataGrid(
-                          controller: controller,
-                          onRowTap: onSelectOrder,
-                          onSelectionChanged: (_) {},
-                        ),
-                      ),
-                    ),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    border: Border.all(color: AppColors.border),
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 16, offset: Offset(0, 6))],
                   ),
-                ],
+                  clipBehavior: Clip.antiAlias,
+                  child: OmDataGrid(
+                    controller: controller,
+                    onRowTap: onSelectOrder,
+                    onSelectionChanged: (_) {},
+                  ),
+                ),
               ),
             ),
           ],

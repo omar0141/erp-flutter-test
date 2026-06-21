@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
+import '../shell/app_section.dart';
 import '../theme/app_colors.dart';
 import 'common.dart';
 
 class AppSidebar extends StatelessWidget {
-  const AppSidebar({super.key});
+  final AppSection selected;
+  final ValueChanged<AppSection> onSelect;
+  const AppSidebar({super.key, required this.selected, required this.onSelect});
+
+  static const _items = [
+    (AppSection.dashboard, Icons.space_dashboard_outlined),
+    (AppSection.orders, Icons.receipt_long_outlined),
+    (AppSection.inventory, Icons.inventory_2_outlined),
+    (AppSection.partners, Icons.groups_outlined),
+    (AppSection.reports, Icons.bar_chart_outlined),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -19,11 +30,13 @@ class AppSidebar extends StatelessWidget {
           const _Brand(),
           const SizedBox(height: 8),
           const _SectionLabel('Workspace'),
-          const _NavTile(icon: Icons.space_dashboard_outlined, label: 'Dashboard'),
-          const _NavTile(icon: Icons.receipt_long_outlined, label: 'Orders', active: true),
-          const _NavTile(icon: Icons.inventory_2_outlined, label: 'Inventory'),
-          const _NavTile(icon: Icons.groups_outlined, label: 'Partners'),
-          const _NavTile(icon: Icons.bar_chart_outlined, label: 'Reports'),
+          for (final item in _items)
+            _NavTile(
+              icon: item.$2,
+              label: item.$1.label,
+              active: selected == item.$1,
+              onTap: () => onSelect(item.$1),
+            ),
           const SizedBox(height: 16),
           const _SectionLabel('Team'),
           const _TeamTile(name: 'Sara Hassan'),
@@ -90,7 +103,8 @@ class _NavTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool active;
-  const _NavTile({required this.icon, required this.label, this.active = false});
+  final VoidCallback onTap;
+  const _NavTile({required this.icon, required this.label, required this.onTap, this.active = false});
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +115,7 @@ class _NavTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         child: InkWell(
           borderRadius: BorderRadius.circular(6),
-          onTap: () {},
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
             child: Row(
