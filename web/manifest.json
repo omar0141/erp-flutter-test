@@ -1,0 +1,12 @@
+{
+    "name": "Atlas ERP",
+    "short_name": "Atlas ERP",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FAFAFA",
+    "theme_color": "#09090B",
+    "description": "Enterprise orders console demo built with Flutter.",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": []
+}

@@ -1,0 +1,17 @@
+name: erp_flutter_test
+description: "Atlas ERP — responsive enterprise orders console (desktop + mobile)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  om_data_grid: ^0.0.23
+  google_fonts: ^6.2.1
+  intl: ^0.19.0
+
+flutter:
+  uses-material-design: true
